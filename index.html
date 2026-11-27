@@ -241,7 +241,7 @@ body.lang-en span.pl{display:none !important}
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","name":"Justyna Nowakowska — hipnoterapia","url":"https://justynanowakowska.com/","image":"https://justynanowakowska.com/wp-content/uploads/2026/07/justyna-1.jpeg","description":"Hipnoterapia i terapia integralna, głównie dla kobiet, w Manchesterze, Greater Manchester i online. Po polsku i po angielsku.","areaServed":[{"@type":"City","name":"Manchester"},{"@type":"AdministrativeArea","name":"Greater Manchester"}],"availableLanguage":["Polish","English"],"email":"justyna.hipnoterapia@gmail.com","telephone":"+44 7922 257904","serviceType":"Hypnotherapy","address":{"@type":"PostalAddress","addressLocality":"Manchester","addressRegion":"Greater Manchester","addressCountry":"GB"},"sameAs":["https://www.instagram.com/justyna.anna.hypnosis/","https://www.facebook.com/justyna.anna.nowakowska/","https://uk.linkedin.com/in/justyna-anna-nowakowska-895616a7","https://www.youtube.com/@Justyna.Anna.Hypnosis"]},{"@type":"Person","name":"Justyna Anna Nowakowska","jobTitle":"Hypnotherapist","url":"https://justynanowakowska.com/"}]}</script>
 </head>
 <body class="lang-pl">
-<div class="preview-banner"><span class="pl">PODGLĄD DLA JUSTYNY — to nie jest jeszcze żywa strona. Ceny i teksty do akceptacji.</span><span class="en">PREVIEW FOR JUSTYNA — not live yet. Prices and copy for approval.</span></div>
+<div class="preview-banner"><span class="pl">PODGLĄD DLA JUSTYNY — nie żywa strona</span><span class="en">PREVIEW FOR JUSTYNA — not the live site</span></div>
 <a class="skip-link" href="#main-content">Przejdź do treści</a>
 
 <header>
@@ -257,6 +257,7 @@ body.lang-en span.pl{display:none !important}
       <button class="nl" onclick="showPage('start')"><span class="pl">Start</span><span class="en">Home</span></button>
       <button class="nl" onclick="showPage('omnie')"><span class="pl">O mnie</span><span class="en">About Me</span></button>
       <button class="nl" onclick="showPage('jakpracuje')"><span class="pl">Jak pracuję</span><span class="en">How I Work</span></button>
+      <a class="nl" href="brainspotting-manchester.html"><span class="pl">Brainspotting</span><span class="en">Brainspotting</span></a>
       <button class="nl on" onclick="showPage('oferta')"><span class="pl">Oferta</span><span class="en">Services</span></button>
       <button class="nl" onclick="showPage('opinie')"><span class="pl">Opinie</span><span class="en">Testimonials</span></button>
       <button class="nl" onclick="showPage('kontakt')"><span class="pl">Kontakt</span><span class="en">Contact</span></button>
@@ -777,6 +778,17 @@ function setLang(l){
 }
 const saved=localStorage.getItem('jn-lang');
 if(saved==='en') setLang('en');
+(function(){
+  var open=null;
+  try{ open=localStorage.getItem('jn-open'); localStorage.removeItem('jn-open'); }catch(e){}
+  if(!open && location.hash){ open=location.hash.replace('#',''); }
+  if(open==='oferta' || open==='omnie' || open==='jakpracuje' || open==='opinie' || open==='kontakt' || open==='start'){
+    showPage(open);
+    document.querySelectorAll('nav button.nl').forEach(function(b){
+      b.classList.toggle('on', (b.getAttribute('onclick')||'').indexOf("'"+open+"'")>-1);
+    });
+  }
+})();
 function toggleFaq(el){el.closest('.faq-item').classList.toggle('open')}
 document.querySelectorAll('nav button.nl').forEach(btn=>{
   btn.addEventListener('click',function(){
