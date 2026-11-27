@@ -242,7 +242,7 @@ body.lang-en span.pl{display:none !important}
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","name":"Justyna Nowakowska — hipnoterapia i Brainspotting","url":"https://justynanowakowska.com/","image":"https://justynanowakowska.com/wp-content/uploads/2026/07/justyna-1.jpeg","description":"Hipnoterapia i Brainspotting po polsku i angielsku. Praca z traumą, stresem i przeciążeniem, bez opowiadania swojej historii. Manchester i online.","areaServed":[{"@type":"City","name":"Manchester"},{"@type":"AdministrativeArea","name":"Greater Manchester"},{"@type":"Place","name":"Online"}],"availableLanguage":["Polish","English"],"email":"justyna.hipnoterapia@gmail.com","telephone":"+44 7922 257904","serviceType":["Hypnotherapy","Brainspotting"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"NCH"},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"CTAA"},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"National Guild of Hypnotherapists"},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Brainspotting Practitioner"}],"address":{"@type":"PostalAddress","addressLocality":"Manchester","addressRegion":"Greater Manchester","addressCountry":"GB"},"sameAs":["https://www.instagram.com/justyna.anna.hypnosis/","https://www.facebook.com/justyna.anna.nowakowska/","https://uk.linkedin.com/in/justyna-anna-nowakowska-895616a7","https://www.youtube.com/@Justyna.Anna.Hypnosis"]},{"@type":"Person","name":"Justyna Anna Nowakowska","jobTitle":["Hypnotherapist","Brainspotting Practitioner"],"url":"https://justynanowakowska.com/"}]}</script>
 </head>
 <body class="lang-pl">
-<div class="preview-banner"><span class="pl">PODGLĄD DLA JUSTYNY — pełny zestaw zmian (nie żywa strona)</span><span class="en">PREVIEW FOR JUSTYNA — full set of changes (not live)</span></div>
+<div class="preview-banner"><span class="pl">PODGLĄD DLA JUSTYNY — pełny zestaw (nie żywa strona)</span><span class="en">PREVIEW FOR JUSTYNA — full pack (not live)</span></div>
 <a class="skip-link" href="#main-content">Przejdź do treści</a>
 
 <header>
@@ -778,6 +778,11 @@ function setLang(l){
   document.documentElement.lang=l;
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.textContent.toLowerCase()===l));
   localStorage.setItem('jn-lang',l);
+  var titles={pl:'Hipnoterapia i Brainspotting dla kobiet – praca z traumą | Manchester i online',en:'Hypnotherapy and Brainspotting for Women – Trauma Work | Manchester and Online'};
+  var descs={pl:'Hipnoterapia i Brainspotting po polsku i angielsku. Praca z traumą, stresem i przeciążeniem, bez opowiadania swojej historii. Manchester i online. Bezpłatna rozmowa.',en:'Hypnotherapy and Brainspotting in English and Polish. Working with trauma, stress and overwhelm, without having to tell your story. Manchester and online. Free initial call.'};
+  if(titles[l]) document.title=titles[l];
+  var md=document.querySelector('meta[name="description"]');
+  if(md&&descs[l]) md.setAttribute('content',descs[l]);
 }
 const saved=localStorage.getItem('jn-lang');
 if(saved==='en') setLang('en');

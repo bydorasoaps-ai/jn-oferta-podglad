@@ -173,6 +173,11 @@ function setLang(l){
   document.documentElement.lang = l;
   document.querySelectorAll('.lang button').forEach(function(b){ b.classList.toggle('on', b.textContent.toLowerCase()===l); });
   localStorage.setItem('jn-lang', l);
+  var titles={pl:'Brainspotting po polsku w Manchesterze i online – praca z traumą | Justyna Nowakowska',en:'Brainspotting in Manchester and Online – Trauma Work | Justyna Nowakowska'};
+  var descs={pl:'Brainspotting po polsku i po angielsku w Manchesterze i online. Neurobiologiczne podejście do pracy z traumą i PTSD, bez opowiadania swojej historii. Bezpłatna rozmowa.',en:'Brainspotting in English and Polish, in Manchester and online. A neurobiological approach to working with trauma and PTSD, without having to tell your story. Free initial call.'};
+  if(titles[l]) document.title=titles[l];
+  var md=document.querySelector('meta[name="description"]');
+  if(md&&descs[l]) md.setAttribute('content',descs[l]);
 }
 if(localStorage.getItem('jn-lang')==='en') setLang('en');
 </script>
