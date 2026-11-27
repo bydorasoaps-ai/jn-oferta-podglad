@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="https://justynanowakowska.com/wp-content/uploads/2026/01/cropped-logo-3-1-192x192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;1,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Z czym można przyjść na hipnoterapię","url":"https://justynanowakowska.com/z-czym-pracuje.html","inLanguage":["pl","en"],"about":{"@type":"ProfessionalService","name":"Justyna Nowakowska — hipnoterapia","areaServed":["Manchester","Greater Manchester"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Z czym możesz przyjść – trauma, stres, lęk","url":"https://justynanowakowska.com/z-czym-pracuje.html","inLanguage":["pl","en"],"about":{"@type":"ProfessionalService","name":"Justyna Nowakowska — hipnoterapia i Brainspotting","areaServed":["Manchester","Greater Manchester"]}}</script>
 <style>
 :root{--bg:#F6F0E8;--paper:#FCF9F4;--ink:#3B342C;--soft:#6E655A;--line:#DCD0C0;--navy:#2A3A5C}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -52,7 +52,7 @@ footer .bar{padding-top:0}
 <body>
 <header>
   <div class="bar">
-    <a class="logo" href="/">Justyna Nowakowska</a>
+    <a class="logo" href="index.html">Justyna Nowakowska</a>
     <div class="lang">
       <button type="button" class="on" onclick="setLang('pl')">PL</button>
       <button type="button" onclick="setLang('en')">EN</button>
@@ -60,9 +60,9 @@ footer .bar{padding-top:0}
   </div>
 </header>
 <main>
-  <h1><span class="pl">Z czym można przyjść na hipnoterapię</span><span class="en">What you can bring to hypnotherapy</span></h1>
-  <p class="pl">Pracuję głównie z kobietami, w Manchesterze, w Greater Manchester i online, po polsku i po angielsku. Najczęściej rozmowa zaczyna się od jednego z tych tematów.</p>
-  <p class="en">I work mainly with women, in Manchester, across Greater Manchester and online, in Polish and English. A conversation most often starts with one of these.</p>
+  <h1><span class="pl">Z czym możesz przyjść</span><span class="en">What you can bring</span></h1>
+  <p class="pl">Pracuję głównie z kobietami, w Manchesterze, w Greater Manchester i online, po polsku i po angielsku. Hipnoza content-free i Brainspotting — bez konieczności opowiadania historii. Najczęściej rozmowa zaczyna się od jednego z tych tematów.</p>
+  <p class="en">I work mainly with women, in Manchester, across Greater Manchester and online, in Polish and English. Content-free hypnosis and Brainspotting — without needing to tell your story. A conversation most often starts with one of these.</p>
   <h2><span class="pl">Trauma i trudne doświadczenia</span><span class="en">Trauma and difficult experiences</span></h2>
   <p class="pl">Trudne przeżycia, także z dzieciństwa, i ich skutki w ciele i emocjach. Pracujemy bez konieczności opowiadania szczegółów.</p>
   <p class="en">Difficult experiences, including from childhood, and how they still affect your body and emotions. We work without you having to share the details.</p>
@@ -85,12 +85,12 @@ footer .bar{padding-top:0}
   <p class="pl">Gdy dużo rozumiesz, a reakcja i tak zostaje ta sama.</p>
   <p class="en">When you understand a great deal, and the response stays the same.</p>
   <p><a class="btn" href="https://calendly.com/justyna-hipnoterapia/30min" target="_blank" rel="noopener"><span class="pl">Umów bezpłatną rozmowę</span><span class="en">Book a free conversation</span></a></p>
-  <p><a href="/form/"><span class="pl">Wypełnij formularz</span><span class="en">Fill in the form</span></a></p>
-  <p style="margin-top:22px"><a href="/hipnoterapia-po-polsku-manchester.html"><span class="pl">Hipnoterapia po polsku w Manchesterze</span><span class="en">Hypnotherapy in Polish in Manchester</span></a></p>
-  <p><a href="/"><span class="pl">Strona główna</span><span class="en">Home</span></a></p>
+  <p style="margin-top:22px"><a href="brainspotting-manchester.html"><span class="pl">Brainspotting w Manchesterze i online</span><span class="en">Brainspotting in Manchester and online</span></a></p>
+  <p><a href="hipnoterapia-po-polsku-manchester.html"><span class="pl">Hipnoterapia po polsku w Manchesterze</span><span class="en">Hypnotherapy in Polish in Manchester</span></a></p>
+  <p><a href="index.html"><span class="pl">Strona główna</span><span class="en">Home</span></a></p>
 </main>
 <footer>
-  <div class="bar"><span>Justyna Nowakowska · hipnoterapia · Manchester</span></div>
+  <div class="bar"><span>Justyna Nowakowska · hipnoterapia · Brainspotting · Manchester</span></div>
   <p class="studio">Created by <a href="https://bydorastudio.com/" target="_blank" rel="noopener">Dora Studio</a></p>
 </footer>
 <script>
@@ -99,6 +99,11 @@ function setLang(l){
   document.documentElement.lang = l;
   document.querySelectorAll('.lang button').forEach(function(b){ b.classList.toggle('on', b.textContent.toLowerCase()===l); });
   localStorage.setItem('jn-lang', l);
+  var titles={pl:'Z czym możesz przyjść – trauma, stres, lęk | Justyna Nowakowska',en:'What you can bring – trauma, stress, anxiety | Justyna Nowakowska'};
+  var descs={pl:'Trauma i trudne doświadczenia, przewlekły stres, sen, lęk, poczucie utknięcia. Hipnoterapia i Brainspotting dla kobiet w Manchesterze i online.',en:'Trauma and difficult experiences, chronic stress, sleep, anxiety, feeling stuck. Hypnotherapy and Brainspotting for women in Manchester and online.'};
+  if(titles[l]) document.title=titles[l];
+  var md=document.querySelector('meta[name="description"]');
+  if(md&&descs[l]) md.setAttribute('content',descs[l]);
 }
 if(localStorage.getItem('jn-lang')==='en') setLang('en');
 </script>
