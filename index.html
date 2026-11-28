@@ -249,7 +249,7 @@ body.lang-en span.pl{display:none !important}
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","name":"Justyna Nowakowska — hipnoterapia i Brainspotting","url":"https://justynanowakowska.com/","image":"https://justynanowakowska.com/wp-content/uploads/2026/07/justyna-1.jpeg","description":"Hipnoterapia i Brainspotting po polsku i angielsku. Praca z traumą, stresem i przeciążeniem, bez opowiadania swojej historii. Manchester i online.","areaServed":[{"@type":"City","name":"Manchester"},{"@type":"AdministrativeArea","name":"Greater Manchester"},{"@type":"Place","name":"Online"}],"availableLanguage":["Polish","English"],"email":"justyna.hipnoterapia@gmail.com","telephone":"+44 7922 257904","serviceType":["Hypnotherapy","Brainspotting"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"NCH"},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"CTAA"},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"National Guild of Hypnotherapists"},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Brainspotting Practitioner"}],"address":{"@type":"PostalAddress","addressLocality":"Manchester","addressRegion":"Greater Manchester","addressCountry":"GB"},"sameAs":["https://www.instagram.com/justyna.anna.hypnosis/","https://www.facebook.com/justyna.anna.nowakowska/","https://uk.linkedin.com/in/justyna-anna-nowakowska-895616a7","https://www.youtube.com/@Justyna.Anna.Hypnosis"]},{"@type":"Person","name":"Justyna Anna Nowakowska","jobTitle":["Hypnotherapist","Brainspotting Practitioner"],"url":"https://justynanowakowska.com/"}]}</script>
 </head>
 <body class="lang-pl">
-<div class="preview-banner"><span class="pl">PODGLĄD — oferta + certyfikaty (nie żywa)</span><span class="en">PREVIEW — offer + certificates (not live)</span></div>
+<div class="preview-banner"><span class="pl">PODGLĄD — karuzela auto (nie żywa)</span><span class="en">PREVIEW — auto carousel (not live)</span></div>
 <a class="skip-link" href="#main-content">Przejdź do treści</a>
 
 <header>
@@ -262,8 +262,8 @@ body.lang-en span.pl{display:none !important}
       </div>
     </a>
     <nav id="mainnav">
-      <button class="nl" onclick="showPage('start')"><span class="pl">Start</span><span class="en">Home</span></button>
-      <button class="nl on" onclick="showPage('omnie')"><span class="pl">O mnie</span><span class="en">About Me</span></button>
+      <button class="nl on" onclick="showPage('start')"><span class="pl">Start</span><span class="en">Home</span></button>
+      <button class="nl" onclick="showPage('omnie')"><span class="pl">O mnie</span><span class="en">About Me</span></button>
       <button class="nl" onclick="showPage('jakpracuje')"><span class="pl">Jak pracuję</span><span class="en">How I Work</span></button>
       <a class="nl" href="brainspotting-manchester.html"><span class="pl">Brainspotting</span><span class="en">Brainspotting</span></a>
       <button class="nl" onclick="showPage('oferta')"><span class="pl">Oferta</span><span class="en">Services</span></button>
@@ -846,17 +846,22 @@ document.querySelectorAll('nav button.nl').forEach(btn=>{
   });
 });
 (function(){
-  var track=document.querySelector('#cert-carousel .cert-track');
+  var box=document.getElementById('cert-carousel');
+  var track=box&&box.querySelector('.cert-track');
   if(!track) return;
   var imgs=[].slice.call(track.querySelectorAll('img'));
-  var i=0, n=imgs.length, count=document.getElementById('cert-count');
+  var i=0, n=imgs.length, count=document.getElementById('cert-count'), timer;
   function show(k){
     i=(k+n)%n;
     imgs.forEach(function(img,j){ img.classList.toggle('on', j===i); });
     if(count) count.textContent=(i+1)+' / '+n;
   }
-  document.getElementById('cert-prev').addEventListener('click',function(){ show(i-1); });
-  document.getElementById('cert-next').addEventListener('click',function(){ show(i+1); });
+  function play(){ clearInterval(timer); timer=setInterval(function(){ show(i+1); }, 4000); }
+  document.getElementById('cert-prev').addEventListener('click',function(){ show(i-1); play(); });
+  document.getElementById('cert-next').addEventListener('click',function(){ show(i+1); play(); });
+  box.addEventListener('mouseenter',function(){ clearInterval(timer); });
+  box.addEventListener('mouseleave',play);
+  play();
 })();
 </script>
 </body>
