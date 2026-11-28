@@ -100,18 +100,19 @@ section{padding:80px 0}
 .offer-choose p{margin-bottom:14px;color:var(--soft)}
 .pay-icons{display:inline-flex;gap:8px;align-items:center;vertical-align:middle;margin-left:8px}
 .pay-icons svg{height:18px;width:auto;display:block}
-.cert-carousel{margin-top:36px;max-width:100%}
-.cert-marquee{overflow:hidden;padding:8px 0;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-.cert-track{display:flex;width:max-content;gap:12px;animation:cert-scroll 55s linear infinite}
+.cert-carousel{margin-top:36px;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden}
+.cert-carousel .eyebrow{padding:0 24px;max-width:1100px;margin:0 auto 14px}
+.cert-marquee{padding:2px 0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.cert-track{display:flex;gap:18px;width:max-content;animation:cert-scroll 34s linear infinite}
 .cert-marquee:hover .cert-track{animation-play-state:paused}
-.cert-track img{flex:0 0 auto;width:140px;height:99px;object-fit:cover;background:var(--paper);border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:transform .2s,box-shadow .2s}
-.cert-track img:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(42,58,92,.18)}
-@keyframes cert-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.cert-tile{flex:0 0 auto;width:200px;min-height:150px;padding:14px;display:flex;align-items:center;justify-content:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;cursor:pointer}
+.cert-tile img{width:100%;height:96px;object-fit:contain;display:block;pointer-events:none}
+@keyframes cert-scroll{to{transform:translateX(calc(-50% - 9px))}}
 .cert-lightbox{position:fixed;inset:0;z-index:9999;background:rgba(31,44,73,.82);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
 .cert-lightbox.open{display:flex}
 .cert-lightbox img{max-width:min(960px,94vw);max-height:90vh;width:auto;height:auto;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.35);cursor:default;background:#fff}
-@media(max-width:600px){.cert-track img{width:110px;height:78px}}
-@media(prefers-reduced-motion:reduce){.cert-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center;max-width:100%}}
+@media(max-width:600px){.cert-tile{width:160px;min-height:120px;padding:10px}.cert-tile img{height:76px}}
+@media(prefers-reduced-motion:reduce){.cert-track{animation:none!important;transform:none!important;flex-wrap:wrap;width:auto;justify-content:center;max-width:100%;padding:0 16px}}
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .tcard{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px}
 .tcard blockquote{font-family:'Fraunces';font-style:italic;font-size:1.05rem;color:var(--ink);margin-bottom:14px;line-height:1.5}
@@ -253,7 +254,6 @@ body.lang-en span.pl{display:none !important}
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","name":"Justyna Nowakowska — hipnoterapia i Brainspotting","url":"https://justynanowakowska.com/","image":"https://justynanowakowska.com/wp-content/uploads/2026/07/justyna-1.jpeg","description":"Hipnoterapia i Brainspotting po polsku i angielsku. Praca z traumą, stresem i przeciążeniem, bez opowiadania swojej historii. Manchester i online.","areaServed":[{"@type":"City","name":"Manchester"},{"@type":"AdministrativeArea","name":"Greater Manchester"},{"@type":"Place","name":"Online"}],"availableLanguage":["Polish","English"],"email":"justyna.hipnoterapia@gmail.com","telephone":"+44 7922 257904","serviceType":["Hypnotherapy","Brainspotting"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"NCH"},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"CTAA"},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"National Guild of Hypnotherapists"},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Brainspotting Practitioner"}],"address":{"@type":"PostalAddress","addressLocality":"Manchester","addressRegion":"Greater Manchester","addressCountry":"GB"},"sameAs":["https://www.instagram.com/justyna.anna.hypnosis/","https://www.facebook.com/justyna.anna.nowakowska/","https://uk.linkedin.com/in/justyna-anna-nowakowska-895616a7","https://www.youtube.com/@Justyna.Anna.Hypnosis"]},{"@type":"Person","name":"Justyna Anna Nowakowska","jobTitle":["Hypnotherapist","Brainspotting Practitioner"],"url":"https://justynanowakowska.com/"}]}</script>
 </head>
 <body class="lang-pl">
-<div class="preview-banner"><span class="pl">PODGLĄD — mała taśma + klik powiększa (nie żywa)</span><span class="en">PREVIEW — small strip + click zoom (not live)</span></div>
 <a class="skip-link" href="#main-content">Przejdź do treści</a>
 
 <header>
@@ -293,7 +293,7 @@ body.lang-en span.pl{display:none !important}
 
 <main id="main-content">
 <!-- START -->
-<div id="page-start" class="page">
+<div id="page-start" class="page active">
   <div class="wrap">
     <div class="hero-grid">
       <div>
@@ -307,8 +307,8 @@ body.lang-en span.pl{display:none !important}
           <span class="en">I'm Justyna — a Certified Hypnotherapist, Integral Therapist and Brainspotting Practitioner. I work mainly with women who understand a great deal but feel that understanding alone is no longer enough, and I help them return to calm, balance and trust in themselves.</span>
         </p>
         <p class="lead" style="margin-top:14px;max-width:46ch">
-          <span class="pl">Sesje prowadzę w Manchesterze, w Greater Manchester i online. <a href="hipnoterapia-po-polsku-manchester.html">Hipnoterapia po polsku</a>.</span>
-          <span class="en">I see people in Manchester, across Greater Manchester and online. <a href="hipnoterapia-po-polsku-manchester.html">Hypnotherapy in Polish</a>.</span>
+          <span class="pl">Sesje prowadzę w Manchesterze, w Greater Manchester i online. <a href="/hipnoterapia-po-polsku-manchester.html">Hipnoterapia po polsku</a>.</span>
+          <span class="en">I see people in Manchester, across Greater Manchester and online. <a href="/hipnoterapia-po-polsku-manchester.html">Hypnotherapy in Polish</a>.</span>
         </p>
         <p class="lead" style="margin-top:14px;max-width:46ch">
           <span class="pl">Możesz pracować z tym, co trudne, bez opowiadania swojej historii.</span>
@@ -383,7 +383,7 @@ body.lang-en span.pl{display:none !important}
     <div class="wrap">
       <div class="sh">
         <h2><span class="pl">Z czym najczęściej przychodzą osoby, z którymi pracuję — głównie kobiety</span><span class="en">What people most often come to me with — I work mainly with women</span></h2>
-        <p style="margin-top:10px"><a href="z-czym-pracuje.html"><span class="pl">Więcej o tym, z czym można przyjść</span><span class="en">More about what you can come with</span></a></p>
+        <p style="margin-top:10px"><a href="/z-czym-pracuje.html"><span class="pl">Więcej o tym, z czym można przyjść</span><span class="en">More about what you can come with</span></a></p>
       </div>
       <div class="grid3">
         <div class="card soft"><span class="pl"><strong>Trauma i trudne doświadczenia</strong> · Trudne przeżycia, także z dzieciństwa, i ich skutki w ciele i emocjach. Pracujemy bez konieczności opowiadania szczegółów.</span><span class="en"><strong>Trauma and difficult experiences</strong> · Difficult experiences, including from childhood, and how they still affect your body and emotions. We work without you having to share the details.</span></div>
@@ -406,7 +406,7 @@ body.lang-en span.pl{display:none !important}
 </div>
 
 <!-- O MNIE -->
-<div id="page-omnie" class="page active">
+<div id="page-omnie" class="page">
   <section>
     <div class="wrap two">
       <div class="portrait" style="max-width:420px">
@@ -454,34 +454,34 @@ body.lang-en span.pl{display:none !important}
       </div>
       <div class="cert-carousel" id="cert-carousel">
         <p class="eyebrow" style="margin-bottom:12px"><span class="pl">Certyfikaty</span><span class="en">Certificates</span></p>
-        <div class="cert-marquee">
+                <div class="cert-marquee">
           <div class="cert-track">
-            <img src="certyfikaty/01-omni-certified-hypnotherapist.jpg" alt="OMNI Certified Hypnotherapist" width="800" height="566">
-            <img src="certyfikaty/02-ibhec-board-certified-hypnotherapist-omni.jpg" alt="IBHEC Board Certified Hypnotherapist" width="800" height="566" loading="lazy">
-            <img src="certyfikaty/03-ngh-certified-hypnotherapist.jpg" alt="NGH Certified Hypnotherapist" width="800" height="566" loading="lazy">
-            <img src="certyfikaty/04-professional-master-hypnotherapist-diploma.jpg" alt="Professional Master Hypnotherapist Diploma" width="800" height="566" loading="lazy">
-            <img src="certyfikaty/05-complete-hypnotherapy-hypnosis-diploma.jpg" alt="Complete Hypnotherapy and Hypnosis Diploma" width="800" height="566" loading="lazy">
-            <img src="certyfikaty/05a-eternal-soul-method-practitioner-diploma.jpg" alt="Eternal Soul Method Practitioner" width="800" height="566" loading="lazy">
-            <img src="certyfikaty/06-kinetic-shift-practitioner.jpg" alt="Kinetic Shift Practitioner" width="800" height="566" loading="lazy">
-            <img src="certyfikaty/07-confident-hypnosis-practitioner.jpg" alt="Confident Hypnosis Practitioner" width="800" height="566" loading="lazy">
-            <img src="certyfikaty/07a-learn-hypnotherapy-online-course.jpg" alt="Learn Hypnotherapy Online Course" width="800" height="566" loading="lazy">
-            <img src="certyfikaty/07b-level-2-learn-hypnotherapy.jpg" alt="Level 2 Learn Hypnotherapy" width="800" height="566" loading="lazy">
-            <img src="certyfikaty/07c-no-d-in-ptsd-post-trauma.jpg" alt="No D in PTSD Post Trauma" width="800" height="566" loading="lazy">
-            <img src="certyfikaty/08-hipnoterapeutka-kliniczna-iphm-pl.jpg" alt="Hipnoterapeutka kliniczna IPHM" width="800" height="566" loading="lazy">
-            <img src="certyfikaty/10-brainspotting-phase-5.jpg" alt="Brainspotting Phase 5" width="800" height="566" loading="lazy">
-            <img src="certyfikaty/11-brainspotting-faza-1.jpg" alt="Brainspotting Faza 1" width="800" height="566" loading="lazy">
-            <img src="certyfikaty/12-terapeuta-integralny-cvp.jpg" alt="Terapeuta integralny CVP" width="800" height="566" loading="lazy">
-            <img src="certyfikaty/12a-master-coach-cvp.jpg" alt="Master Coach CVP" width="800" height="566" loading="lazy">
-            <img src="certyfikaty/12b-trener-mentalny-cvp.jpg" alt="Trener mentalny CVP" width="800" height="566" loading="lazy">
-            <img src="certyfikaty/12c-doradca-i-trener-cvp.jpg" alt="Doradca i trener CVP" width="800" height="566" loading="lazy">
-            <img src="certyfikaty/12d-doradca-biznesu-cvp.jpg" alt="Doradca biznesu CVP" width="800" height="566" loading="lazy">
-            <img src="certyfikaty/12e-dyplom-szkoly-terapii-i-coachingu-cvp.jpg" alt="Dyplom szkoły terapii i coachingu CVP" width="800" height="566" loading="lazy">
-            <img src="certyfikaty/12f-trening-mentalny-cvp-kurs.jpg" alt="Trening mentalny CVP" width="800" height="566" loading="lazy">
-            <img src="certyfikaty/12g-sztuka-podejmowania-decyzji-cvp.jpg" alt="Sztuka podejmowania decyzji CVP" width="800" height="566" loading="lazy">
-            <img src="certyfikaty/13-cbt-level-3.jpg" alt="CBT Level 3" width="800" height="566" loading="lazy">
-            <img src="certyfikaty/14-eft-practitioner.jpg" alt="EFT Practitioner" width="800" height="566" loading="lazy">
-            <img src="certyfikaty/15-ctaa-lifetime-practitioner-accreditation.jpg" alt="CTAA Lifetime Practitioner Accreditation" width="800" height="566" loading="lazy">
-            <img src="certyfikaty/16-trener-easy-biofeedback-hpm.jpg" alt="Trener Easy Biofeedback HPM" width="800" height="566" loading="lazy">
+            <button type="button" class="cert-tile" data-src="certyfikaty/01-omni-certified-hypnotherapist.jpg" aria-label="OMNI Certified Hypnotherapist"><img src="certyfikaty/01-omni-certified-hypnotherapist.jpg" alt="OMNI Certified Hypnotherapist" width="800" height="566" loading="lazy"></button>
+            <button type="button" class="cert-tile" data-src="certyfikaty/02-ibhec-board-certified-hypnotherapist-omni.jpg" aria-label="IBHEC Board Certified Hypnotherapist"><img src="certyfikaty/02-ibhec-board-certified-hypnotherapist-omni.jpg" alt="IBHEC Board Certified Hypnotherapist" width="800" height="566" loading="lazy"></button>
+            <button type="button" class="cert-tile" data-src="certyfikaty/03-ngh-certified-hypnotherapist.jpg" aria-label="NGH Certified Hypnotherapist"><img src="certyfikaty/03-ngh-certified-hypnotherapist.jpg" alt="NGH Certified Hypnotherapist" width="800" height="566" loading="lazy"></button>
+            <button type="button" class="cert-tile" data-src="certyfikaty/04-professional-master-hypnotherapist-diploma.jpg" aria-label="Professional Master Hypnotherapist Diploma"><img src="certyfikaty/04-professional-master-hypnotherapist-diploma.jpg" alt="Professional Master Hypnotherapist Diploma" width="800" height="566" loading="lazy"></button>
+            <button type="button" class="cert-tile" data-src="certyfikaty/05-complete-hypnotherapy-hypnosis-diploma.jpg" aria-label="Complete Hypnotherapy and Hypnosis Diploma"><img src="certyfikaty/05-complete-hypnotherapy-hypnosis-diploma.jpg" alt="Complete Hypnotherapy and Hypnosis Diploma" width="800" height="566" loading="lazy"></button>
+            <button type="button" class="cert-tile" data-src="certyfikaty/05a-eternal-soul-method-practitioner-diploma.jpg" aria-label="Eternal Soul Method Practitioner"><img src="certyfikaty/05a-eternal-soul-method-practitioner-diploma.jpg" alt="Eternal Soul Method Practitioner" width="800" height="566" loading="lazy"></button>
+            <button type="button" class="cert-tile" data-src="certyfikaty/06-kinetic-shift-practitioner.jpg" aria-label="Kinetic Shift Practitioner"><img src="certyfikaty/06-kinetic-shift-practitioner.jpg" alt="Kinetic Shift Practitioner" width="800" height="566" loading="lazy"></button>
+            <button type="button" class="cert-tile" data-src="certyfikaty/07-confident-hypnosis-practitioner.jpg" aria-label="Confident Hypnosis Practitioner"><img src="certyfikaty/07-confident-hypnosis-practitioner.jpg" alt="Confident Hypnosis Practitioner" width="800" height="566" loading="lazy"></button>
+            <button type="button" class="cert-tile" data-src="certyfikaty/07a-learn-hypnotherapy-online-course.jpg" aria-label="Learn Hypnotherapy Online Course"><img src="certyfikaty/07a-learn-hypnotherapy-online-course.jpg" alt="Learn Hypnotherapy Online Course" width="800" height="566" loading="lazy"></button>
+            <button type="button" class="cert-tile" data-src="certyfikaty/07b-level-2-learn-hypnotherapy.jpg" aria-label="Level 2 Learn Hypnotherapy"><img src="certyfikaty/07b-level-2-learn-hypnotherapy.jpg" alt="Level 2 Learn Hypnotherapy" width="800" height="566" loading="lazy"></button>
+            <button type="button" class="cert-tile" data-src="certyfikaty/07c-no-d-in-ptsd-post-trauma.jpg" aria-label="No D in PTSD Post Trauma"><img src="certyfikaty/07c-no-d-in-ptsd-post-trauma.jpg" alt="No D in PTSD Post Trauma" width="800" height="566" loading="lazy"></button>
+            <button type="button" class="cert-tile" data-src="certyfikaty/08-hipnoterapeutka-kliniczna-iphm-pl.jpg" aria-label="Hipnoterapeutka kliniczna IPHM"><img src="certyfikaty/08-hipnoterapeutka-kliniczna-iphm-pl.jpg" alt="Hipnoterapeutka kliniczna IPHM" width="800" height="566" loading="lazy"></button>
+            <button type="button" class="cert-tile" data-src="certyfikaty/10-brainspotting-phase-5.jpg" aria-label="Brainspotting Phase 5"><img src="certyfikaty/10-brainspotting-phase-5.jpg" alt="Brainspotting Phase 5" width="800" height="566" loading="lazy"></button>
+            <button type="button" class="cert-tile" data-src="certyfikaty/11-brainspotting-faza-1.jpg" aria-label="Brainspotting Faza 1"><img src="certyfikaty/11-brainspotting-faza-1.jpg" alt="Brainspotting Faza 1" width="800" height="566" loading="lazy"></button>
+            <button type="button" class="cert-tile" data-src="certyfikaty/12-terapeuta-integralny-cvp.jpg" aria-label="Terapeuta integralny CVP"><img src="certyfikaty/12-terapeuta-integralny-cvp.jpg" alt="Terapeuta integralny CVP" width="800" height="566" loading="lazy"></button>
+            <button type="button" class="cert-tile" data-src="certyfikaty/12a-master-coach-cvp.jpg" aria-label="Master Coach CVP"><img src="certyfikaty/12a-master-coach-cvp.jpg" alt="Master Coach CVP" width="800" height="566" loading="lazy"></button>
+            <button type="button" class="cert-tile" data-src="certyfikaty/12b-trener-mentalny-cvp.jpg" aria-label="Trener mentalny CVP"><img src="certyfikaty/12b-trener-mentalny-cvp.jpg" alt="Trener mentalny CVP" width="800" height="566" loading="lazy"></button>
+            <button type="button" class="cert-tile" data-src="certyfikaty/12c-doradca-i-trener-cvp.jpg" aria-label="Doradca i trener CVP"><img src="certyfikaty/12c-doradca-i-trener-cvp.jpg" alt="Doradca i trener CVP" width="800" height="566" loading="lazy"></button>
+            <button type="button" class="cert-tile" data-src="certyfikaty/12d-doradca-biznesu-cvp.jpg" aria-label="Doradca biznesu CVP"><img src="certyfikaty/12d-doradca-biznesu-cvp.jpg" alt="Doradca biznesu CVP" width="800" height="566" loading="lazy"></button>
+            <button type="button" class="cert-tile" data-src="certyfikaty/12e-dyplom-szkoly-terapii-i-coachingu-cvp.jpg" aria-label="Dyplom szkoły terapii i coachingu CVP"><img src="certyfikaty/12e-dyplom-szkoly-terapii-i-coachingu-cvp.jpg" alt="Dyplom szkoły terapii i coachingu CVP" width="800" height="566" loading="lazy"></button>
+            <button type="button" class="cert-tile" data-src="certyfikaty/12f-trening-mentalny-cvp-kurs.jpg" aria-label="Trening mentalny CVP"><img src="certyfikaty/12f-trening-mentalny-cvp-kurs.jpg" alt="Trening mentalny CVP" width="800" height="566" loading="lazy"></button>
+            <button type="button" class="cert-tile" data-src="certyfikaty/12g-sztuka-podejmowania-decyzji-cvp.jpg" aria-label="Sztuka podejmowania decyzji CVP"><img src="certyfikaty/12g-sztuka-podejmowania-decyzji-cvp.jpg" alt="Sztuka podejmowania decyzji CVP" width="800" height="566" loading="lazy"></button>
+            <button type="button" class="cert-tile" data-src="certyfikaty/13-cbt-level-3.jpg" aria-label="CBT Level 3"><img src="certyfikaty/13-cbt-level-3.jpg" alt="CBT Level 3" width="800" height="566" loading="lazy"></button>
+            <button type="button" class="cert-tile" data-src="certyfikaty/14-eft-practitioner.jpg" aria-label="EFT Practitioner"><img src="certyfikaty/14-eft-practitioner.jpg" alt="EFT Practitioner" width="800" height="566" loading="lazy"></button>
+            <button type="button" class="cert-tile" data-src="certyfikaty/15-ctaa-lifetime-practitioner-accreditation.jpg" aria-label="CTAA Lifetime Practitioner Accreditation"><img src="certyfikaty/15-ctaa-lifetime-practitioner-accreditation.jpg" alt="CTAA Lifetime Practitioner Accreditation" width="800" height="566" loading="lazy"></button>
+            <button type="button" class="cert-tile" data-src="certyfikaty/16-trener-easy-biofeedback-hpm.jpg" aria-label="Trener Easy Biofeedback HPM"><img src="certyfikaty/16-trener-easy-biofeedback-hpm.jpg" alt="Trener Easy Biofeedback HPM" width="800" height="566" loading="lazy"></button>
           </div>
         </div>
       </div>
@@ -797,9 +797,9 @@ body.lang-en span.pl{display:none !important}
       <div class="legal-links" style="margin-top:10px">
         <a href="/polityka-prywatnosci/">Polityka prywatności / Privacy</a>
         <a href="/regulamin-hipnoterapii-indywidualnej/">Regulamin / Terms</a>
-        <a href="brainspotting-manchester.html">Brainspotting</a>
-        <a href="hipnoterapia-po-polsku-manchester.html">Hipnoterapia po polsku</a>
-        <a href="z-czym-pracuje.html">Z czym można przyjść</a>
+        <a href="/brainspotting-manchester.html">Brainspotting</a>
+        <a href="/hipnoterapia-po-polsku-manchester.html">Hipnoterapia po polsku</a>
+        <a href="/z-czym-pracuje.html">Z czym można przyjść</a>
       </div>
     </div>
     <p class="studio">Created by <a href="https://bydorastudio.com/" target="_blank" rel="noopener">Dora Studio</a></p>
@@ -856,10 +856,10 @@ document.querySelectorAll('nav button.nl').forEach(btn=>{
   document.body.appendChild(lb);
   var lbImg=lb.querySelector('img');
   track.addEventListener('click',function(e){
-    var img=e.target.closest('img');
-    if(!img) return;
-    lbImg.src=img.currentSrc||img.src;
-    lbImg.alt=img.alt||'';
+    var tile=e.target.closest('.cert-tile');
+    if(!tile) return;
+    lbImg.src=tile.getAttribute('data-src');
+    lbImg.alt=tile.getAttribute('aria-label')||'';
     lb.classList.add('open');
   });
   lb.addEventListener('click',function(){ lb.classList.remove('open'); lbImg.removeAttribute('src'); });
