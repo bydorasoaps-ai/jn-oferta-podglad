@@ -101,12 +101,17 @@ section{padding:80px 0}
 .pay-icons{display:inline-flex;gap:8px;align-items:center;vertical-align:middle;margin-left:8px}
 .pay-icons svg{height:18px;width:auto;display:block}
 .cert-carousel{margin-top:36px;max-width:100%}
-.cert-marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.cert-track{display:flex;width:max-content;gap:18px;animation:cert-scroll 80s linear infinite}
+.cert-marquee{overflow:hidden;padding:8px 0;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.cert-track{display:flex;width:max-content;gap:12px;animation:cert-scroll 55s linear infinite}
 .cert-marquee:hover .cert-track{animation-play-state:paused}
-.cert-track img{flex:0 0 auto;width:min(320px,70vw);height:auto;aspect-ratio:1600/1132;object-fit:contain;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 6px 18px rgba(42,58,92,.08)}
+.cert-track img{flex:0 0 auto;width:140px;height:99px;object-fit:cover;background:var(--paper);border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.cert-track img:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(42,58,92,.18)}
 @keyframes cert-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.cert-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
+.cert-lightbox{position:fixed;inset:0;z-index:9999;background:rgba(31,44,73,.82);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.cert-lightbox.open{display:flex}
+.cert-lightbox img{max-width:min(960px,94vw);max-height:90vh;width:auto;height:auto;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.35);cursor:default;background:#fff}
+@media(max-width:600px){.cert-track img{width:110px;height:78px}}
+@media(prefers-reduced-motion:reduce){.cert-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center;max-width:100%}}
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .tcard{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px}
 .tcard blockquote{font-family:'Fraunces';font-style:italic;font-size:1.05rem;color:var(--ink);margin-bottom:14px;line-height:1.5}
@@ -248,7 +253,7 @@ body.lang-en span.pl{display:none !important}
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","name":"Justyna Nowakowska — hipnoterapia i Brainspotting","url":"https://justynanowakowska.com/","image":"https://justynanowakowska.com/wp-content/uploads/2026/07/justyna-1.jpeg","description":"Hipnoterapia i Brainspotting po polsku i angielsku. Praca z traumą, stresem i przeciążeniem, bez opowiadania swojej historii. Manchester i online.","areaServed":[{"@type":"City","name":"Manchester"},{"@type":"AdministrativeArea","name":"Greater Manchester"},{"@type":"Place","name":"Online"}],"availableLanguage":["Polish","English"],"email":"justyna.hipnoterapia@gmail.com","telephone":"+44 7922 257904","serviceType":["Hypnotherapy","Brainspotting"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"NCH"},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"CTAA"},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"National Guild of Hypnotherapists"},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Brainspotting Practitioner"}],"address":{"@type":"PostalAddress","addressLocality":"Manchester","addressRegion":"Greater Manchester","addressCountry":"GB"},"sameAs":["https://www.instagram.com/justyna.anna.hypnosis/","https://www.facebook.com/justyna.anna.nowakowska/","https://uk.linkedin.com/in/justyna-anna-nowakowska-895616a7","https://www.youtube.com/@Justyna.Anna.Hypnosis"]},{"@type":"Person","name":"Justyna Anna Nowakowska","jobTitle":["Hypnotherapist","Brainspotting Practitioner"],"url":"https://justynanowakowska.com/"}]}</script>
 </head>
 <body class="lang-pl">
-<div class="preview-banner"><span class="pl">PODGLĄD — taśma certyfikatów (nie żywa)</span><span class="en">PREVIEW — certificate marquee (not live)</span></div>
+<div class="preview-banner"><span class="pl">PODGLĄD — mała taśma + klik powiększa (nie żywa)</span><span class="en">PREVIEW — small strip + click zoom (not live)</span></div>
 <a class="skip-link" href="#main-content">Przejdź do treści</a>
 
 <header>
@@ -845,6 +850,20 @@ document.querySelectorAll('nav button.nl').forEach(btn=>{
   var track=document.querySelector('#cert-carousel .cert-track');
   if(!track) return;
   track.innerHTML+=track.innerHTML;
+  var lb=document.createElement('div');
+  lb.className='cert-lightbox';
+  lb.innerHTML='<img alt="">';
+  document.body.appendChild(lb);
+  var lbImg=lb.querySelector('img');
+  track.addEventListener('click',function(e){
+    var img=e.target.closest('img');
+    if(!img) return;
+    lbImg.src=img.currentSrc||img.src;
+    lbImg.alt=img.alt||'';
+    lb.classList.add('open');
+  });
+  lb.addEventListener('click',function(){ lb.classList.remove('open'); lbImg.removeAttribute('src'); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') lb.classList.remove('open'); });
 })();
 </script>
 </body>
