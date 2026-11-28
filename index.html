@@ -99,7 +99,15 @@ section{padding:80px 0}
 .offer-choose{margin-top:20px;text-align:center}
 .offer-choose p{margin-bottom:14px;color:var(--soft)}
 .pay-icons{display:inline-flex;gap:8px;align-items:center;vertical-align:middle;margin-left:8px}
-.pay-icons svg{height:18px;width:auto;display:block}.preview-banner{background:#2A3A5C;color:#F0E9DE;text-align:center;padding:12px 16px;font-size:.9rem;font-weight:600}
+.pay-icons svg{height:18px;width:auto;display:block}
+.cert-carousel{margin-top:36px;max-width:720px}
+.cert-carousel .cert-track{position:relative;overflow:hidden;border-radius:var(--r);border:1px solid var(--line);background:var(--paper);aspect-ratio:1600/1132}
+.cert-carousel .cert-track img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s;pointer-events:none}
+.cert-carousel .cert-track img.on{opacity:1}
+.cert-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px}
+.cert-nav button{font-family:'Karla';font-weight:700;border:1px solid var(--line);background:var(--paper);border-radius:30px;padding:8px 16px;cursor:pointer;color:var(--navy)}
+.cert-nav button:hover{border-color:var(--navy)}
+.cert-nav .cert-count{font-size:.85rem;color:var(--soft);min-width:4.5em;text-align:center}.preview-banner{background:#2A3A5C;color:#F0E9DE;text-align:center;padding:12px 16px;font-size:.9rem;font-weight:600}
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .tcard{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px}
 .tcard blockquote{font-family:'Fraunces';font-style:italic;font-size:1.05rem;color:var(--ink);margin-bottom:14px;line-height:1.5}
@@ -241,7 +249,7 @@ body.lang-en span.pl{display:none !important}
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","name":"Justyna Nowakowska — hipnoterapia i Brainspotting","url":"https://justynanowakowska.com/","image":"https://justynanowakowska.com/wp-content/uploads/2026/07/justyna-1.jpeg","description":"Hipnoterapia i Brainspotting po polsku i angielsku. Praca z traumą, stresem i przeciążeniem, bez opowiadania swojej historii. Manchester i online.","areaServed":[{"@type":"City","name":"Manchester"},{"@type":"AdministrativeArea","name":"Greater Manchester"},{"@type":"Place","name":"Online"}],"availableLanguage":["Polish","English"],"email":"justyna.hipnoterapia@gmail.com","telephone":"+44 7922 257904","serviceType":["Hypnotherapy","Brainspotting"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"NCH"},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"CTAA"},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"National Guild of Hypnotherapists"},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Brainspotting Practitioner"}],"address":{"@type":"PostalAddress","addressLocality":"Manchester","addressRegion":"Greater Manchester","addressCountry":"GB"},"sameAs":["https://www.instagram.com/justyna.anna.hypnosis/","https://www.facebook.com/justyna.anna.nowakowska/","https://uk.linkedin.com/in/justyna-anna-nowakowska-895616a7","https://www.youtube.com/@Justyna.Anna.Hypnosis"]},{"@type":"Person","name":"Justyna Anna Nowakowska","jobTitle":["Hypnotherapist","Brainspotting Practitioner"],"url":"https://justynanowakowska.com/"}]}</script>
 </head>
 <body class="lang-pl">
-<div class="preview-banner"><span class="pl">PODGLĄD — oferta ostateczna Justyny (nie żywa)</span><span class="en">PREVIEW — Justyna final offer (not live)</span></div>
+<div class="preview-banner"><span class="pl">PODGLĄD — oferta + certyfikaty (nie żywa)</span><span class="en">PREVIEW — offer + certificates (not live)</span></div>
 <a class="skip-link" href="#main-content">Przejdź do treści</a>
 
 <header>
@@ -255,10 +263,10 @@ body.lang-en span.pl{display:none !important}
     </a>
     <nav id="mainnav">
       <button class="nl" onclick="showPage('start')"><span class="pl">Start</span><span class="en">Home</span></button>
-      <button class="nl" onclick="showPage('omnie')"><span class="pl">O mnie</span><span class="en">About Me</span></button>
+      <button class="nl on" onclick="showPage('omnie')"><span class="pl">O mnie</span><span class="en">About Me</span></button>
       <button class="nl" onclick="showPage('jakpracuje')"><span class="pl">Jak pracuję</span><span class="en">How I Work</span></button>
       <a class="nl" href="brainspotting-manchester.html"><span class="pl">Brainspotting</span><span class="en">Brainspotting</span></a>
-      <button class="nl on" onclick="showPage('oferta')"><span class="pl">Oferta</span><span class="en">Services</span></button>
+      <button class="nl" onclick="showPage('oferta')"><span class="pl">Oferta</span><span class="en">Services</span></button>
       <button class="nl" onclick="showPage('opinie')"><span class="pl">Opinie</span><span class="en">Testimonials</span></button>
       <button class="nl" onclick="showPage('kontakt')"><span class="pl">Kontakt</span><span class="en">Contact</span></button>
       <a class="nl" href="/form/"><span class="pl">Formularz</span><span class="en">Form</span></a>
@@ -394,7 +402,7 @@ body.lang-en span.pl{display:none !important}
 </div>
 
 <!-- O MNIE -->
-<div id="page-omnie" class="page">
+<div id="page-omnie" class="page active">
   <section>
     <div class="wrap two">
       <div class="portrait" style="max-width:420px">
@@ -439,6 +447,42 @@ body.lang-en span.pl{display:none !important}
         <span class="badge">OMNI</span>
         <span class="badge">NLP</span>
         <span class="badge">Kinesthetic Shift</span>
+      </div>
+      <div class="cert-carousel" id="cert-carousel" aria-roledescription="carousel">
+        <p class="eyebrow" style="margin-bottom:12px"><span class="pl">Certyfikaty</span><span class="en">Certificates</span></p>
+        <div class="cert-track">
+        <img class="on" src="certyfikaty/01-omni-certified-hypnotherapist.jpg" alt="OMNI Certified Hypnotherapist" width="800" height="566">
+        <img src="certyfikaty/02-ibhec-board-certified-hypnotherapist-omni.jpg" alt="IBHEC Board Certified Hypnotherapist" width="800" height="566" loading="lazy">
+        <img src="certyfikaty/03-ngh-certified-hypnotherapist.jpg" alt="NGH Certified Hypnotherapist" width="800" height="566" loading="lazy">
+        <img src="certyfikaty/04-professional-master-hypnotherapist-diploma.jpg" alt="Professional Master Hypnotherapist Diploma" width="800" height="566" loading="lazy">
+        <img src="certyfikaty/05-complete-hypnotherapy-hypnosis-diploma.jpg" alt="Complete Hypnotherapy and Hypnosis Diploma" width="800" height="566" loading="lazy">
+        <img src="certyfikaty/05a-eternal-soul-method-practitioner-diploma.jpg" alt="Eternal Soul Method Practitioner" width="800" height="566" loading="lazy">
+        <img src="certyfikaty/06-kinetic-shift-practitioner.jpg" alt="Kinetic Shift Practitioner" width="800" height="566" loading="lazy">
+        <img src="certyfikaty/07-confident-hypnosis-practitioner.jpg" alt="Confident Hypnosis Practitioner" width="800" height="566" loading="lazy">
+        <img src="certyfikaty/07a-learn-hypnotherapy-online-course.jpg" alt="Learn Hypnotherapy Online Course" width="800" height="566" loading="lazy">
+        <img src="certyfikaty/07b-level-2-learn-hypnotherapy.jpg" alt="Level 2 Learn Hypnotherapy" width="800" height="566" loading="lazy">
+        <img src="certyfikaty/07c-no-d-in-ptsd-post-trauma.jpg" alt="No D in PTSD Post Trauma" width="800" height="566" loading="lazy">
+        <img src="certyfikaty/08-hipnoterapeutka-kliniczna-iphm-pl.jpg" alt="Hipnoterapeutka kliniczna IPHM" width="800" height="566" loading="lazy">
+        <img src="certyfikaty/10-brainspotting-phase-5.jpg" alt="Brainspotting Phase 5" width="800" height="566" loading="lazy">
+        <img src="certyfikaty/11-brainspotting-faza-1.jpg" alt="Brainspotting Faza 1" width="800" height="566" loading="lazy">
+        <img src="certyfikaty/12-terapeuta-integralny-cvp.jpg" alt="Terapeuta integralny CVP" width="800" height="566" loading="lazy">
+        <img src="certyfikaty/12a-master-coach-cvp.jpg" alt="Master Coach CVP" width="800" height="566" loading="lazy">
+        <img src="certyfikaty/12b-trener-mentalny-cvp.jpg" alt="Trener mentalny CVP" width="800" height="566" loading="lazy">
+        <img src="certyfikaty/12c-doradca-i-trener-cvp.jpg" alt="Doradca i trener CVP" width="800" height="566" loading="lazy">
+        <img src="certyfikaty/12d-doradca-biznesu-cvp.jpg" alt="Doradca biznesu CVP" width="800" height="566" loading="lazy">
+        <img src="certyfikaty/12e-dyplom-szkoly-terapii-i-coachingu-cvp.jpg" alt="Dyplom szkoły terapii i coachingu CVP" width="800" height="566" loading="lazy">
+        <img src="certyfikaty/12f-trening-mentalny-cvp-kurs.jpg" alt="Trening mentalny CVP" width="800" height="566" loading="lazy">
+        <img src="certyfikaty/12g-sztuka-podejmowania-decyzji-cvp.jpg" alt="Sztuka podejmowania decyzji CVP" width="800" height="566" loading="lazy">
+        <img src="certyfikaty/13-cbt-level-3.jpg" alt="CBT Level 3" width="800" height="566" loading="lazy">
+        <img src="certyfikaty/14-eft-practitioner.jpg" alt="EFT Practitioner" width="800" height="566" loading="lazy">
+        <img src="certyfikaty/15-ctaa-lifetime-practitioner-accreditation.jpg" alt="CTAA Lifetime Practitioner Accreditation" width="800" height="566" loading="lazy">
+        <img src="certyfikaty/16-trener-easy-biofeedback-hpm.jpg" alt="Trener Easy Biofeedback HPM" width="800" height="566" loading="lazy">
+        </div>
+        <div class="cert-nav">
+          <button type="button" id="cert-prev" aria-label="Previous"><span class="pl">Poprzedni</span><span class="en">Previous</span></button>
+          <span class="cert-count" id="cert-count">1 / 26</span>
+          <button type="button" id="cert-next" aria-label="Next"><span class="pl">Następny</span><span class="en">Next</span></button>
+        </div>
       </div>
       <p style="margin-top:16px;font-size:15px;"><span class="pl">Chcesz wiedzieć więcej o moich kwalifikacjach? <a href="https://uk.linkedin.com/in/justyna-anna-nowakowska-895616a7" target="_blank" rel="noopener">Zobacz mój LinkedIn</a>.</span><span class="en">Want to know more about my qualifications? <a href="https://uk.linkedin.com/in/justyna-anna-nowakowska-895616a7" target="_blank" rel="noopener">See my LinkedIn</a>.</span></p>
     </div>
@@ -516,7 +560,7 @@ body.lang-en span.pl{display:none !important}
 </div>
 
 <!-- OFERTA — ostateczna wersja Justyny 2026-11-28 -->
-<div id="page-oferta" class="page active">
+<div id="page-oferta" class="page">
   <section>
     <div class="wrap">
       <div class="sh">
@@ -801,6 +845,19 @@ document.querySelectorAll('nav button.nl').forEach(btn=>{
     this.classList.add('on');
   });
 });
+(function(){
+  var track=document.querySelector('#cert-carousel .cert-track');
+  if(!track) return;
+  var imgs=[].slice.call(track.querySelectorAll('img'));
+  var i=0, n=imgs.length, count=document.getElementById('cert-count');
+  function show(k){
+    i=(k+n)%n;
+    imgs.forEach(function(img,j){ img.classList.toggle('on', j===i); });
+    if(count) count.textContent=(i+1)+' / '+n;
+  }
+  document.getElementById('cert-prev').addEventListener('click',function(){ show(i-1); });
+  document.getElementById('cert-next').addEventListener('click',function(){ show(i+1); });
+})();
 </script>
 </body>
 </html>
