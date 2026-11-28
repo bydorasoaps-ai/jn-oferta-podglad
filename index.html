@@ -100,18 +100,13 @@ section{padding:80px 0}
 .offer-choose p{margin-bottom:14px;color:var(--soft)}
 .pay-icons{display:inline-flex;gap:8px;align-items:center;vertical-align:middle;margin-left:8px}
 .pay-icons svg{height:18px;width:auto;display:block}
-.cert-carousel{margin-top:36px;max-width:820px}
-.cert-viewport{overflow:hidden;touch-action:pan-y;cursor:grab;border-radius:var(--r)}
-.cert-viewport:active{cursor:grabbing}
-.cert-track{display:flex;gap:16px;transition:transform .55s cubic-bezier(.22,.61,.36,1);will-change:transform}
-.cert-track.dragging{transition:none}
-.cert-track img{flex:0 0 78%;width:78%;aspect-ratio:1600/1132;object-fit:contain;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);user-select:none;-webkit-user-drag:none;opacity:.45;transform:scale(.92);transition:opacity .35s,transform .55s}
-.cert-track img.on{opacity:1;transform:scale(1);box-shadow:0 10px 28px rgba(42,58,92,.12)}
-.cert-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px}
-.cert-nav button{font-family:'Karla';font-weight:700;border:1px solid var(--line);background:var(--paper);border-radius:30px;padding:8px 16px;cursor:pointer;color:var(--navy)}
-.cert-nav button:hover{border-color:var(--navy)}
-.cert-nav .cert-count{font-size:.85rem;color:var(--soft);min-width:4.5em;text-align:center}
-@media(max-width:600px){.cert-track img{flex-basis:88%;width:88%}}
+.cert-carousel{margin-top:36px;max-width:100%}
+.cert-marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.cert-track{display:flex;width:max-content;gap:18px;animation:cert-scroll 80s linear infinite}
+.cert-marquee:hover .cert-track{animation-play-state:paused}
+.cert-track img{flex:0 0 auto;width:min(320px,70vw);height:auto;aspect-ratio:1600/1132;object-fit:contain;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 6px 18px rgba(42,58,92,.08)}
+@keyframes cert-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.cert-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .tcard{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px}
 .tcard blockquote{font-family:'Fraunces';font-style:italic;font-size:1.05rem;color:var(--ink);margin-bottom:14px;line-height:1.5}
@@ -253,7 +248,7 @@ body.lang-en span.pl{display:none !important}
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","name":"Justyna Nowakowska — hipnoterapia i Brainspotting","url":"https://justynanowakowska.com/","image":"https://justynanowakowska.com/wp-content/uploads/2026/07/justyna-1.jpeg","description":"Hipnoterapia i Brainspotting po polsku i angielsku. Praca z traumą, stresem i przeciążeniem, bez opowiadania swojej historii. Manchester i online.","areaServed":[{"@type":"City","name":"Manchester"},{"@type":"AdministrativeArea","name":"Greater Manchester"},{"@type":"Place","name":"Online"}],"availableLanguage":["Polish","English"],"email":"justyna.hipnoterapia@gmail.com","telephone":"+44 7922 257904","serviceType":["Hypnotherapy","Brainspotting"],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"NCH"},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"CTAA"},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"National Guild of Hypnotherapists"},{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"Brainspotting Practitioner"}],"address":{"@type":"PostalAddress","addressLocality":"Manchester","addressRegion":"Greater Manchester","addressCountry":"GB"},"sameAs":["https://www.instagram.com/justyna.anna.hypnosis/","https://www.facebook.com/justyna.anna.nowakowska/","https://uk.linkedin.com/in/justyna-anna-nowakowska-895616a7","https://www.youtube.com/@Justyna.Anna.Hypnosis"]},{"@type":"Person","name":"Justyna Anna Nowakowska","jobTitle":["Hypnotherapist","Brainspotting Practitioner"],"url":"https://justynanowakowska.com/"}]}</script>
 </head>
 <body class="lang-pl">
-<div class="preview-banner"><span class="pl">PODGLĄD — karuzela przesuwana (nie żywa)</span><span class="en">PREVIEW — sliding carousel (not live)</span></div>
+<div class="preview-banner"><span class="pl">PODGLĄD — taśma certyfikatów (nie żywa)</span><span class="en">PREVIEW — certificate marquee (not live)</span></div>
 <a class="skip-link" href="#main-content">Przejdź do treści</a>
 
 <header>
@@ -452,40 +447,37 @@ body.lang-en span.pl{display:none !important}
         <span class="badge">NLP</span>
         <span class="badge">Kinesthetic Shift</span>
       </div>
-      <div class="cert-carousel" id="cert-carousel" aria-roledescription="carousel">
+      <div class="cert-carousel" id="cert-carousel">
         <p class="eyebrow" style="margin-bottom:12px"><span class="pl">Certyfikaty</span><span class="en">Certificates</span></p>
-        <div class="cert-track">
-        <img class="on" src="certyfikaty/01-omni-certified-hypnotherapist.jpg" alt="OMNI Certified Hypnotherapist" width="800" height="566">
-        <img src="certyfikaty/02-ibhec-board-certified-hypnotherapist-omni.jpg" alt="IBHEC Board Certified Hypnotherapist" width="800" height="566" loading="lazy">
-        <img src="certyfikaty/03-ngh-certified-hypnotherapist.jpg" alt="NGH Certified Hypnotherapist" width="800" height="566" loading="lazy">
-        <img src="certyfikaty/04-professional-master-hypnotherapist-diploma.jpg" alt="Professional Master Hypnotherapist Diploma" width="800" height="566" loading="lazy">
-        <img src="certyfikaty/05-complete-hypnotherapy-hypnosis-diploma.jpg" alt="Complete Hypnotherapy and Hypnosis Diploma" width="800" height="566" loading="lazy">
-        <img src="certyfikaty/05a-eternal-soul-method-practitioner-diploma.jpg" alt="Eternal Soul Method Practitioner" width="800" height="566" loading="lazy">
-        <img src="certyfikaty/06-kinetic-shift-practitioner.jpg" alt="Kinetic Shift Practitioner" width="800" height="566" loading="lazy">
-        <img src="certyfikaty/07-confident-hypnosis-practitioner.jpg" alt="Confident Hypnosis Practitioner" width="800" height="566" loading="lazy">
-        <img src="certyfikaty/07a-learn-hypnotherapy-online-course.jpg" alt="Learn Hypnotherapy Online Course" width="800" height="566" loading="lazy">
-        <img src="certyfikaty/07b-level-2-learn-hypnotherapy.jpg" alt="Level 2 Learn Hypnotherapy" width="800" height="566" loading="lazy">
-        <img src="certyfikaty/07c-no-d-in-ptsd-post-trauma.jpg" alt="No D in PTSD Post Trauma" width="800" height="566" loading="lazy">
-        <img src="certyfikaty/08-hipnoterapeutka-kliniczna-iphm-pl.jpg" alt="Hipnoterapeutka kliniczna IPHM" width="800" height="566" loading="lazy">
-        <img src="certyfikaty/10-brainspotting-phase-5.jpg" alt="Brainspotting Phase 5" width="800" height="566" loading="lazy">
-        <img src="certyfikaty/11-brainspotting-faza-1.jpg" alt="Brainspotting Faza 1" width="800" height="566" loading="lazy">
-        <img src="certyfikaty/12-terapeuta-integralny-cvp.jpg" alt="Terapeuta integralny CVP" width="800" height="566" loading="lazy">
-        <img src="certyfikaty/12a-master-coach-cvp.jpg" alt="Master Coach CVP" width="800" height="566" loading="lazy">
-        <img src="certyfikaty/12b-trener-mentalny-cvp.jpg" alt="Trener mentalny CVP" width="800" height="566" loading="lazy">
-        <img src="certyfikaty/12c-doradca-i-trener-cvp.jpg" alt="Doradca i trener CVP" width="800" height="566" loading="lazy">
-        <img src="certyfikaty/12d-doradca-biznesu-cvp.jpg" alt="Doradca biznesu CVP" width="800" height="566" loading="lazy">
-        <img src="certyfikaty/12e-dyplom-szkoly-terapii-i-coachingu-cvp.jpg" alt="Dyplom szkoły terapii i coachingu CVP" width="800" height="566" loading="lazy">
-        <img src="certyfikaty/12f-trening-mentalny-cvp-kurs.jpg" alt="Trening mentalny CVP" width="800" height="566" loading="lazy">
-        <img src="certyfikaty/12g-sztuka-podejmowania-decyzji-cvp.jpg" alt="Sztuka podejmowania decyzji CVP" width="800" height="566" loading="lazy">
-        <img src="certyfikaty/13-cbt-level-3.jpg" alt="CBT Level 3" width="800" height="566" loading="lazy">
-        <img src="certyfikaty/14-eft-practitioner.jpg" alt="EFT Practitioner" width="800" height="566" loading="lazy">
-        <img src="certyfikaty/15-ctaa-lifetime-practitioner-accreditation.jpg" alt="CTAA Lifetime Practitioner Accreditation" width="800" height="566" loading="lazy">
-        <img src="certyfikaty/16-trener-easy-biofeedback-hpm.jpg" alt="Trener Easy Biofeedback HPM" width="800" height="566" loading="lazy">
-        </div>
-        <div class="cert-nav">
-          <button type="button" id="cert-prev" aria-label="Previous"><span class="pl">Poprzedni</span><span class="en">Previous</span></button>
-          <span class="cert-count" id="cert-count">1 / 26</span>
-          <button type="button" id="cert-next" aria-label="Next"><span class="pl">Następny</span><span class="en">Next</span></button>
+        <div class="cert-marquee">
+          <div class="cert-track">
+            <img src="certyfikaty/01-omni-certified-hypnotherapist.jpg" alt="OMNI Certified Hypnotherapist" width="800" height="566">
+            <img src="certyfikaty/02-ibhec-board-certified-hypnotherapist-omni.jpg" alt="IBHEC Board Certified Hypnotherapist" width="800" height="566" loading="lazy">
+            <img src="certyfikaty/03-ngh-certified-hypnotherapist.jpg" alt="NGH Certified Hypnotherapist" width="800" height="566" loading="lazy">
+            <img src="certyfikaty/04-professional-master-hypnotherapist-diploma.jpg" alt="Professional Master Hypnotherapist Diploma" width="800" height="566" loading="lazy">
+            <img src="certyfikaty/05-complete-hypnotherapy-hypnosis-diploma.jpg" alt="Complete Hypnotherapy and Hypnosis Diploma" width="800" height="566" loading="lazy">
+            <img src="certyfikaty/05a-eternal-soul-method-practitioner-diploma.jpg" alt="Eternal Soul Method Practitioner" width="800" height="566" loading="lazy">
+            <img src="certyfikaty/06-kinetic-shift-practitioner.jpg" alt="Kinetic Shift Practitioner" width="800" height="566" loading="lazy">
+            <img src="certyfikaty/07-confident-hypnosis-practitioner.jpg" alt="Confident Hypnosis Practitioner" width="800" height="566" loading="lazy">
+            <img src="certyfikaty/07a-learn-hypnotherapy-online-course.jpg" alt="Learn Hypnotherapy Online Course" width="800" height="566" loading="lazy">
+            <img src="certyfikaty/07b-level-2-learn-hypnotherapy.jpg" alt="Level 2 Learn Hypnotherapy" width="800" height="566" loading="lazy">
+            <img src="certyfikaty/07c-no-d-in-ptsd-post-trauma.jpg" alt="No D in PTSD Post Trauma" width="800" height="566" loading="lazy">
+            <img src="certyfikaty/08-hipnoterapeutka-kliniczna-iphm-pl.jpg" alt="Hipnoterapeutka kliniczna IPHM" width="800" height="566" loading="lazy">
+            <img src="certyfikaty/10-brainspotting-phase-5.jpg" alt="Brainspotting Phase 5" width="800" height="566" loading="lazy">
+            <img src="certyfikaty/11-brainspotting-faza-1.jpg" alt="Brainspotting Faza 1" width="800" height="566" loading="lazy">
+            <img src="certyfikaty/12-terapeuta-integralny-cvp.jpg" alt="Terapeuta integralny CVP" width="800" height="566" loading="lazy">
+            <img src="certyfikaty/12a-master-coach-cvp.jpg" alt="Master Coach CVP" width="800" height="566" loading="lazy">
+            <img src="certyfikaty/12b-trener-mentalny-cvp.jpg" alt="Trener mentalny CVP" width="800" height="566" loading="lazy">
+            <img src="certyfikaty/12c-doradca-i-trener-cvp.jpg" alt="Doradca i trener CVP" width="800" height="566" loading="lazy">
+            <img src="certyfikaty/12d-doradca-biznesu-cvp.jpg" alt="Doradca biznesu CVP" width="800" height="566" loading="lazy">
+            <img src="certyfikaty/12e-dyplom-szkoly-terapii-i-coachingu-cvp.jpg" alt="Dyplom szkoły terapii i coachingu CVP" width="800" height="566" loading="lazy">
+            <img src="certyfikaty/12f-trening-mentalny-cvp-kurs.jpg" alt="Trening mentalny CVP" width="800" height="566" loading="lazy">
+            <img src="certyfikaty/12g-sztuka-podejmowania-decyzji-cvp.jpg" alt="Sztuka podejmowania decyzji CVP" width="800" height="566" loading="lazy">
+            <img src="certyfikaty/13-cbt-level-3.jpg" alt="CBT Level 3" width="800" height="566" loading="lazy">
+            <img src="certyfikaty/14-eft-practitioner.jpg" alt="EFT Practitioner" width="800" height="566" loading="lazy">
+            <img src="certyfikaty/15-ctaa-lifetime-practitioner-accreditation.jpg" alt="CTAA Lifetime Practitioner Accreditation" width="800" height="566" loading="lazy">
+            <img src="certyfikaty/16-trener-easy-biofeedback-hpm.jpg" alt="Trener Easy Biofeedback HPM" width="800" height="566" loading="lazy">
+          </div>
         </div>
       </div>
       <p style="margin-top:16px;font-size:15px;"><span class="pl">Chcesz wiedzieć więcej o moich kwalifikacjach? <a href="https://uk.linkedin.com/in/justyna-anna-nowakowska-895616a7" target="_blank" rel="noopener">Zobacz mój LinkedIn</a>.</span><span class="en">Want to know more about my qualifications? <a href="https://uk.linkedin.com/in/justyna-anna-nowakowska-895616a7" target="_blank" rel="noopener">See my LinkedIn</a>.</span></p>
@@ -850,49 +842,9 @@ document.querySelectorAll('nav button.nl').forEach(btn=>{
   });
 });
 (function(){
-  var box=document.getElementById('cert-carousel');
-  var track=box&&box.querySelector('.cert-track');
+  var track=document.querySelector('#cert-carousel .cert-track');
   if(!track) return;
-  var view=document.createElement('div');
-  view.className='cert-viewport';
-  track.parentNode.insertBefore(view,track);
-  view.appendChild(track);
-  var imgs=[].slice.call(track.querySelectorAll('img'));
-  var i=0, n=imgs.length, count=document.getElementById('cert-count'), timer;
-  var startX=0, dx=0, drag=false;
-  function go(k,instant){
-    i=((k%n)+n)%n;
-    imgs.forEach(function(img,j){ img.classList.toggle('on', j===i); });
-    if(count) count.textContent=(i+1)+' / '+n;
-    var slide=imgs[0].getBoundingClientRect().width;
-    var gap=16;
-    var offset=(view.clientWidth-slide)/2;
-    if(instant) track.classList.add('dragging');
-    track.style.transform='translateX('+(offset-i*(slide+gap))+'px)';
-    if(instant){ track.offsetHeight; track.classList.remove('dragging'); }
-  }
-  function play(){ clearInterval(timer); timer=setInterval(function(){ go(i+1); }, 3500); }
-  document.getElementById('cert-prev').onclick=function(){ go(i-1); play(); };
-  document.getElementById('cert-next').onclick=function(){ go(i+1); play(); };
-  view.addEventListener('pointerdown',function(e){
-    drag=true; startX=e.clientX; dx=0; track.classList.add('dragging'); clearInterval(timer); view.setPointerCapture(e.pointerId);
-  });
-  view.addEventListener('pointermove',function(e){
-    if(!drag) return;
-    dx=e.clientX-startX;
-    var slide=imgs[0].getBoundingClientRect().width, gap=16, offset=(view.clientWidth-slide)/2;
-    track.style.transform='translateX('+(offset-i*(slide+gap)+dx)+'px)';
-  });
-  view.addEventListener('pointerup',function(){
-    if(!drag) return;
-    drag=false; track.classList.remove('dragging');
-    if(Math.abs(dx)>50) go(i+(dx<0?1:-1)); else go(i);
-    play();
-  });
-  window.addEventListener('resize',function(){ go(i,true); });
-  box.addEventListener('mouseenter',function(){ clearInterval(timer); });
-  box.addEventListener('mouseleave',function(){ if(!drag) play(); });
-  go(0,true); play();
+  track.innerHTML+=track.innerHTML;
 })();
 </script>
 </body>
